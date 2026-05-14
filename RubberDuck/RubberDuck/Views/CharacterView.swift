@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CharacterView: View {
     let character: Character
+    let scheduler: MotionScheduler
 
     @State private var breathing = false
 
@@ -14,11 +15,8 @@ struct CharacterView: View {
             .scaleEffect(breathing ? 1.02 : 1.00)
             .animation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true),
                        value: breathing)
+            .rotationEffect(.degrees(scheduler.activeTilt ? 8 : 0))
+            .animation(.spring(response: 0.5, dampingFraction: 0.5), value: scheduler.activeTilt)
             .onAppear { breathing = true }
     }
-}
-
-#Preview {
-    CharacterView(character: .duck)
-        .frame(width: 280, height: 240)
 }
