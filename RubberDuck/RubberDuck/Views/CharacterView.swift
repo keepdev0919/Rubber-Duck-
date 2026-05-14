@@ -7,7 +7,7 @@ struct CharacterView: View {
     @State private var breathing = false
 
     var body: some View {
-        Image(character.baseAsset)
+        Image(currentAsset)
             .resizable()
             .interpolation(.high)
             .scaledToFit()
@@ -21,5 +21,13 @@ struct CharacterView: View {
             .animation(.easeInOut(duration: 0.2).repeatCount(3, autoreverses: true),
                        value: scheduler.activeNod)
             .onAppear { breathing = true }
+    }
+
+    private var currentAsset: String {
+        switch scheduler.pose {
+        case .base:       return character.baseAsset
+        case .eyesClosed: return character.eyesClosedAsset
+        case .mouthOpen:  return character.mouthOpenAsset
+        }
     }
 }
