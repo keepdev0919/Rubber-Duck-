@@ -5,12 +5,10 @@ struct PopoverView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // 캐릭터 영역 (Task 7에서 채움)
+            // 캐릭터 영역
             ZStack {
                 Color.clear
-                Text(appState.selectedCharacter.displayName)
-                    .font(.title2)
-                    .foregroundStyle(.secondary)
+                CharacterView(character: appState.selectedCharacter)
             }
             .frame(width: 280, height: 240)
 
