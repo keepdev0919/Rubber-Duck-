@@ -11,7 +11,7 @@ struct CharacterView: View {
             .resizable()
             .interpolation(.high)
             .scaledToFit()
-            .frame(width: 220, height: 220)
+            .frame(width: 350, height: 350)
             .scaleEffect((breathing ? 1.02 : 1.00) * (scheduler.pose == .mouthOpen ? 1.05 : 1.00))
             .animation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true),
                        value: breathing)

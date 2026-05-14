@@ -2,18 +2,11 @@ import SwiftUI
 
 @main
 struct RubberDuckApp: App {
-    @State private var appState = AppState()
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        MenuBarExtra {
-            PopoverView()
-                .environment(appState)
-        } label: {
-            Image(appState.selectedCharacter.menubarAsset)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 18, height: 18)
-        }
-        .menuBarExtraStyle(.window)
+        // 모든 UI는 AppDelegate가 NSStatusItem과 NSPanel로 직접 관리.
+        // Settings scene은 보이지 않지만 SwiftUI App에 최소 Scene이 필요해서 둠.
+        Settings { EmptyView() }
     }
 }
