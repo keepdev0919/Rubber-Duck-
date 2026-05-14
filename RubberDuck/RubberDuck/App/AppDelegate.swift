@@ -45,7 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let name = appState.selectedCharacter.menubarAsset
         if let img = NSImage(named: name) {
             img.isTemplate = true
-            img.size = NSSize(width: 18, height: 18)
+            img.size = NSSize(width: 22, height: 22)
             statusItem.button?.image = img
         }
         // 캐릭터 변화 다시 관찰
