@@ -16,8 +16,7 @@ struct PopoverView: View {
             Divider()
 
             HStack {
-                Text("[picker placeholder]")
-                    .foregroundStyle(.tertiary)
+                CharacterPicker()
                 Spacer()
                 Text("⚙").foregroundStyle(.tertiary)
             }
