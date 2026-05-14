@@ -18,7 +18,7 @@ struct PopoverView: View {
             HStack {
                 CharacterPicker()
                 Spacer()
-                Text("⚙").foregroundStyle(.tertiary)
+                SettingsMenu()
             }
             .padding(.horizontal, 16)
             .frame(height: 60)
