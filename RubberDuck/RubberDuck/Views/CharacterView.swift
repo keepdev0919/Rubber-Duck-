@@ -17,6 +17,9 @@ struct CharacterView: View {
                        value: breathing)
             .rotationEffect(.degrees(scheduler.activeTilt ? 8 : 0))
             .animation(.spring(response: 0.5, dampingFraction: 0.5), value: scheduler.activeTilt)
+            .offset(y: scheduler.activeNod ? -6 : 0)
+            .animation(.easeInOut(duration: 0.2).repeatCount(3, autoreverses: true),
+                       value: scheduler.activeNod)
             .onAppear { breathing = true }
     }
 }
