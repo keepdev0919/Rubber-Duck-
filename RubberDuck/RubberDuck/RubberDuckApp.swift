@@ -10,6 +10,9 @@ struct RubberDuckApp: App {
                 .environment(appState)
         } label: {
             Image(appState.selectedCharacter.menubarAsset)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 18, height: 18)
         }
         .menuBarExtraStyle(.window)
     }
