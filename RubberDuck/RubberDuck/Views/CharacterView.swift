@@ -12,9 +12,10 @@ struct CharacterView: View {
             .interpolation(.high)
             .scaledToFit()
             .frame(width: 220, height: 220)
-            .scaleEffect(breathing ? 1.02 : 1.00)
+            .scaleEffect((breathing ? 1.02 : 1.00) * (scheduler.pose == .mouthOpen ? 1.05 : 1.00))
             .animation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true),
                        value: breathing)
+            .animation(.easeOut(duration: 0.4), value: scheduler.pose)
             .rotationEffect(.degrees(scheduler.activeTilt ? 8 : 0))
             .animation(.spring(response: 0.5, dampingFraction: 0.5), value: scheduler.activeTilt)
             .offset(y: scheduler.activeNod ? -6 : 0)
